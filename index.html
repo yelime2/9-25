@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1&display=swap" rel="stylesheet">
+  
+<title>칭찬해~</title>
+
+  <style>
+    .back{background-image: url("back.gif");}
+    .box {
+      width: 55%;
+      margin: 235px auto;
+      padding: 20px;
+      margin-left: 30px;
+      font-size: 1rem;
+      font-weight: 500;
+      font-family: "Gothic A1", sans-serif;
+      text-align: center;
+      box-shadow:;
+      word-break: keep-all;
+      animation: glow 0.5s infinite alternate
+    }
+    @keyframes glow {
+  from {
+    box-shadow: 0 0 10px -10px #ff61e5;
+  }
+  to {
+    box-shadow: 0 0 10px 10px #ff75fd;
+  }
+}
+    .align{
+        display: flex; flex-direction: row; gap: 10px;
+        align-items: center; justify-content: center; width: 100%;  
+        padding-top: 30px;
+          }
+    .align2{
+        display: flex;         
+        justify-content: center;
+        align-items: flex-start;
+        gap: 30px;
+        
+      }
+    body{
+        justify-content: center; align-content: center; 
+        background: #ffffff; margin: 0; flex-direction: column ;
+        font-family: "Gothic A1", sans-serif;
+        font-weight: 600;
+        }
+    input { 
+        padding: 8px 5px;
+        font-size: 1rem; 
+        width: 150px;
+        border: 1px solid #000000;
+        font-family: "Gothic A1", sans-serif;;
+        font-weight: 500;
+      }
+
+  </style>
+</head>
+<body>
+    <div class="align">
+      <input id="t" type="text" value="이름">
+      <input id="good" type="text" value="잘한 일">
+      <input id="d" type="date" value="2025-09-17">
+      <input id="c" type="color" value="#ffffff">
+    </div>
+     <div class="align2">
+        <img src="00.jpg" style="width:400px; height:auto;">
+        <div id="memo" style="margin-left:30px;"></div>
+      </div>
+    
+   
+  </body>
+
+<script>
+  const t = document.getElementById("t");
+  const good = document.getElementById("good");
+  const d = document.getElementById("d");
+  const c = document.getElementById("c");
+  const monitor = document.getElementById("memo");
+
+  function updateBox(){
+    let name;
+    if (t.value) {
+      name = t.value;
+    } else {
+      name = "누군가";
+    }
+
+    let action;
+    if (good.value) {
+      action = good.value;
+    } else {
+      action = "뭔가 잘함";
+    }
+
+    let date;
+    if (d.value) {
+      date = d.value;
+    } else {
+      date = new Date().toISOString().slice(0,10);
+    }
+
+    let color;
+    if (c.value) {
+      color = c.value;
+    } else {
+      color = "#ffffff";
+    }
+
+    monitor.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "box";
+    box.style.background = color;
+    box.innerHTML = name + "(이)가 " + date + "에 " + action + ", 너무 칭찬해~ 🎉";
+
+    monitor.appendChild(box);
+  }
+
+
+  t.oninput = updateBox;
+  good.oninput = updateBox;
+  d.onchange = updateBox;
+  c.oninput = updateBox;
+
+
+  updateBox();
+</script>
+</body>
+</html>
